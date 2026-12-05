@@ -352,12 +352,18 @@ img { max-width: 100%; display: block; }
   text-align: center; font-size: 13.5px; color: var(--stone);
 }
 
-/* FLOATING DOCK */
+/* SIDE-EDGE DOCKED WHATSAPP & PHONE TABS (Matching WordPress Side Dock) */
 .float-dock {
-  position: fixed; left: 18px; bottom: 18px; z-index: 950;
-  display: flex; flex-direction: column; gap: 8px;
+  position: fixed; left: 0; bottom: 22px; z-index: 950;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
 }
-.float-dock .btn { border-radius: 999px; box-shadow: 0 10px 24px rgba(0,0,0,0.35); padding: 10px 16px; font-size: 13px; }
+.float-dock .btn {
+  border-radius: 0 999px 999px 0;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.28);
+  padding: 10px 18px 10px 14px;
+  font-size: 13px;
+}
+.float-dock .btn:hover { padding-right: 22px; transform: none; }
 
 /* MODALS (LIGHTBOX VIDEO, INSPECTION, SEARCH, ARTICLE READER) */
 .modal {
@@ -454,8 +460,8 @@ img { max-width: 100%; display: block; }
   .modal { padding: 12px; }
   .modal-box { padding: 22px 18px; }
   .site-footer { padding-bottom: 92px; }
-  .float-dock { left: 12px; bottom: 12px; gap: 6px; }
-  .float-dock .btn { padding: 9px 13px; font-size: 12.5px; }
+  .float-dock { left: 0; bottom: 14px; gap: 6px; }
+  .float-dock .btn { padding: 9px 14px 9px 11px; font-size: 12.5px; }
 }
 
 @media (max-width: 440px) {
