@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   document.querySelectorAll('.has-dropdown > a').forEach(a => {
     a.addEventListener('click', (e) => {
-      if (window.innerWidth <= 767) {
+      if (window.innerWidth <= 1080) {
         e.preventDefault();
         a.parentElement.classList.toggle('open');
       }
