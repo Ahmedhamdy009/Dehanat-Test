@@ -1,0 +1,1037 @@
+/*
+Theme Name: Dehanat Riyadh Child
+Theme URI: https://dehanat-riyadh.63.177.93.45.sslip.io/
+Description: Ultra-lean RTL child theme for Hello Elementor — 1:1 visual parity with reference design, clean reset, Elementor 4.x safeguards.
+Author: Kayan Media
+Template: hello-elementor
+Version: 1.7.0
+Text Domain: dehanat-riyadh-child
+*/
+
+:root {
+    --dhn-navy: #1F3B4D;
+    --dhn-navy-deep: #142934;
+    --dhn-ochre: #C98A2C;
+    --dhn-ochre-light: #E2A94C;
+    --dhn-teal: #3C7A6B;
+    --dhn-stone: #EDE6D8;
+    --dhn-stone-deep: #E1D6BF;
+    --dhn-surface: #FBF8F2;
+    --dhn-ink: #211D18;
+    --dhn-ink-soft: #3D3629;
+    --dhn-line: rgba(31, 59, 77, 0.13);
+}
+
+/* Essential Clean Reset (replaces disabled Hello Elementor defaults cleanly) */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+    color: var(--dhn-ink);
+    background-color: var(--dhn-surface);
+    line-height: 1.85;
+    overflow-x: hidden;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3, h4, h5, h6,
+.elementor-heading-title {
+    font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+p:last-child {
+    margin-bottom: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Match Web Reference Container Width (1240px) Globally Across All Boxed Containers */
+.e-con.e-con-boxed {
+    --content-width: 1240px;
+}
+.e-con-boxed > .e-con-inner {
+    max-width: 1240px;
+}
+.dhn-header-container.e-con-boxed {
+    --content-width: 1280px;
+}
+.dhn-header-container.e-con-boxed > .e-con-inner {
+    max-width: 1280px;
+}
+
+/* Prevent horizontal overflow on all CSS Grid children */
+.e-grid > .e-con,
+.e-grid > .elementor-widget {
+    min-width: 0;
+}
+
+/* Remove Elementor default 10px inner padding on clean structural containers */
+.dhn-clean-con {
+    padding: 0 !important;
+}
+
+/* Hero Readability & Eyebrow Pills (Hug text cleanly, never stretch 100%) */
+.dhn-pill {
+    width: fit-content !important;
+    max-width: fit-content !important;
+    align-self: flex-start !important;
+    display: inline-block !important;
+}
+.dhn-pill-center {
+    width: fit-content !important;
+    max-width: fit-content !important;
+    align-self: center !important;
+    margin-inline: auto !important;
+    display: inline-block !important;
+}
+.dhn-hero-section {
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+}
+.dhn-hero-title {
+    max-width: 940px;
+}
+.dhn-hero-lead {
+    max-width: 840px;
+}
+
+/* About & Tab Featured Images (Exact 1:1 Web Aspect Proportions) */
+.dhn-about-img,
+.dhn-about-story-img,
+.dhn-tab-img,
+.dhn-service-hero-img {
+    width: 100%;
+    line-height: 0;
+}
+.dhn-about-img img {
+    width: 100% !important;
+    height: 300px !important;
+    object-fit: cover !important;
+    border-radius: 20px !important;
+    display: block;
+}
+.dhn-about-story-img {
+    height: 100%;
+}
+.dhn-about-story-img .elementor-widget-container,
+.dhn-about-story-img img {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 410px !important;
+    object-fit: cover !important;
+    border-radius: 20px !important;
+    display: block;
+}
+.dhn-tab-img img {
+    width: 100% !important;
+    height: 320px !important;
+    object-fit: cover !important;
+    border-radius: 16px !important;
+    display: block;
+}
+
+/* Single Service Page — 1:1 Web Parity (Banner, Meta Bar, Content Rhythm, Sidebar Boxes) */
+.dhn-dark-banner {
+    position: relative;
+}
+.dhn-dark-banner .elementor-widget-theme-post-excerpt,
+.dhn-dark-banner .elementor-widget-theme-post-excerpt p {
+    color: #EDE6D8 !important;
+    max-width: 780px;
+    font-size: 16px !important;
+    line-height: 1.85 !important;
+}
+.dhn-service-meta {
+    position: relative !important;
+    z-index: 4 !important;
+    padding: 0 !important;
+}
+.dhn-service-meta-box {
+    box-shadow: 0 12px 28px -16px rgba(15, 32, 42, 0.22) !important;
+    border-radius: 16px !important;
+}
+.dhn-service-hero-img img {
+    width: 100% !important;
+    max-height: 440px !important;
+    object-fit: cover !important;
+    border-radius: 20px !important;
+    display: block;
+}
+.dhn-service-content {
+    font-size: 16px !important;
+    color: var(--dhn-ink-soft) !important;
+    line-height: 1.9 !important;
+}
+.dhn-service-content p {
+    color: var(--dhn-ink-soft) !important;
+    margin-bottom: 16px !important;
+}
+.dhn-service-content h2,
+.dhn-service-content h3,
+.dhn-service-content h4 {
+    color: var(--dhn-navy) !important;
+    margin-top: 24px !important;
+    margin-bottom: 10px !important;
+    line-height: 1.4 !important;
+}
+.dhn-service-content h3 {
+    font-size: 21px !important;
+    font-weight: 800 !important;
+}
+.dhn-side-box {
+    border-radius: 18px !important;
+    border: 0 !important;
+}
+.dhn-side-stone {
+    background-color: var(--dhn-stone) !important;
+    color: var(--dhn-ink) !important;
+}
+.dhn-side-stone .elementor-widget-text-editor {
+    color: var(--dhn-ink) !important;
+    font-size: 15px !important;
+    line-height: 2.15 !important;
+}
+.dhn-side-navy {
+    background-color: var(--dhn-navy) !important;
+    color: var(--dhn-stone) !important;
+}
+.dhn-side-navy h3,
+.dhn-side-navy .elementor-heading-title {
+    color: #FFFFFF !important;
+}
+.dhn-side-navy .elementor-widget-text-editor,
+.dhn-side-navy .elementor-widget-text-editor p {
+    color: #EDE6D8 !important;
+    font-size: 15px !important;
+    line-height: 2.15 !important;
+}
+.dhn-side-navy .elementor-icon-list-text {
+    color: #EDE6D8 !important;
+}
+
+/* Contact Page Top Cards — Equal Height & Clean Bottom-Aligned Compact Buttons */
+.dhn-contact-card {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    border-radius: 18px !important;
+    border: 1px solid var(--dhn-line) !important;
+}
+.dhn-contact-card .elementor-widget-button {
+    margin-top: auto !important;
+    padding-top: 8px !important;
+    width: auto !important;
+    align-self: flex-start !important;
+}
+
+/* Elementor 4.x Anti-Flex-Stretch Fix Inside Cards & Horizontal Button Rows */
+.dhn-card-row,
+.dhn-btn-row {
+    height: auto !important;
+    flex-grow: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    --container-widget-width: initial !important;
+    --container-widget-height: auto !important;
+    --container-widget-flex-grow: 0 !important;
+    --container-widget-align-self: center !important;
+}
+.dhn-btn-row .elementor-widget-button,
+.dhn-card-row .elementor-widget-button {
+    width: auto !important;
+    flex: 0 0 auto !important;
+}
+.elementor-button {
+    text-decoration: none !important;
+    line-height: 1.35 !important;
+    white-space: nowrap;
+    transition: all 0.22s ease !important;
+}
+@media (max-width: 767px) {
+    .elementor-button {
+        white-space: normal !important;
+    }
+}
+
+/* Architectural Sticky Header — Spacious, Clean Flow, Zero Overlap */
+.elementor-location-header {
+    position: relative;
+    z-index: 995;
+}
+.dhn-header-brand {
+    position: relative;
+    white-space: nowrap;
+    line-height: 1.22;
+    padding: 0 52px 0 0 !important;
+    min-height: 44px;
+    justify-content: center;
+    min-width: 0;
+    overflow: hidden;
+}
+.dhn-header-brand::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    background: url('assets/img/logo-mark.png') center / contain no-repeat;
+    pointer-events: none;
+}
+.dhn-header-brand .elementor-widget {
+    margin-bottom: 0 !important;
+}
+/* Footer Full Brand Logo (1:1 Parity With Web Version — Preserves H3 For SEO) */
+.elementor-location-footer h3.elementor-heading-title,
+.dhn-footer-brand-logo .elementor-heading-title {
+    display: block !important;
+    width: 112px !important;
+    max-width: 180px !important;
+    height: 88px !important;
+    background: url('assets/img/logo-dark.png') right center / contain no-repeat !important;
+    color: transparent !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    overflow: hidden;
+    user-select: none;
+}
+.dhn-header-actions {
+    width: auto !important;
+    justify-self: end;
+    padding: 0 !important;
+}
+.dhn-header-nav {
+    width: 100%;
+}
+.dhn-header-nav .elementor-nav-menu--main .elementor-nav-menu {
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+}
+.dhn-header-nav .elementor-nav-menu--main a.elementor-item {
+    white-space: nowrap;
+    padding: 9px 13px !important;
+    line-height: 1.45 !important;
+}
+.dhn-header-nav .elementor-nav-menu--dropdown {
+    border-radius: 14px !important;
+    box-shadow: 0 18px 40px -12px rgba(15, 32, 42, 0.32) !important;
+    border: 1px solid rgba(31, 59, 77, 0.12);
+    overflow: hidden;
+    min-width: 240px;
+    z-index: 9999 !important;
+}
+.dhn-header-nav .elementor-nav-menu--dropdown a {
+    padding: 10px 16px !important;
+}
+.dhn-header-nav .elementor-menu-toggle {
+    border-radius: 10px !important;
+    padding: 9px 11px !important;
+}
+.dhn-sticky-header.elementor-sticky--effects {
+    background-color: rgba(20, 41, 52, 0.97) !important;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 28px -10px rgba(10, 22, 30, 0.45);
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Native Popup Live Search Results In-Flow Fix */
+.dhn-search-popup .e-search-results-container {
+    position: relative !important;
+    top: auto !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    margin-top: 20px;
+}
+
+/* Native Taxonomy Filter Architectural Pill Styling (Protected Against Site Kit Button Override) */
+.dhn-tax-filter .e-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    justify-content: center;
+}
+.dhn-tax-filter .e-filter-item {
+    font-family: 'Cairo', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 14px !important;
+    padding: 9px 20px !important;
+    border-radius: 999px !important;
+    border: 1px solid rgba(31, 59, 77, 0.18) !important;
+    background-color: #FBF8F2 !important;
+    color: #1F3B4D !important;
+    cursor: pointer;
+    transition: all 0.22s ease;
+}
+.dhn-tax-filter .e-filter-item:hover,
+.dhn-tax-filter .e-filter-item:focus,
+.dhn-tax-filter .e-filter-item[aria-pressed="true"] {
+    background-color: #1F3B4D !important;
+    color: #FBF8F2 !important;
+    border-color: #1F3B4D !important;
+    box-shadow: 0 10px 24px -10px rgba(31, 59, 77, 0.45);
+}
+
+/* Clean Equal-Height Loop Cards (1:1 Parity With Web Version — Zero Yellow Borders or Gaps) */
+.elementor-loop-container .e-loop-item {
+    display: flex;
+    flex-direction: column;
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+}
+.elementor-loop-container .e-loop-item > [data-elementor-type="loop-item"] {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    background: transparent !important;
+    border: 0 !important;
+}
+.elementor-loop-container .e-loop-item .dhn-elevate {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    height: 100% !important;
+    width: 100% !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    background-color: #FFFFFF !important;
+    border: 1px solid var(--dhn-line) !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+.elementor-loop-container .e-loop-item .dhn-elevate:hover,
+.dhn-elevate:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -16px rgba(15, 32, 42, 0.22);
+    border-color: rgba(31, 59, 77, 0.22) !important;
+}
+.dhn-elevate > .dhn-card-body,
+.dhn-elevate > .e-con {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    padding: 22px !important;
+    background: transparent !important;
+    border: 0 !important;
+    margin: 0 !important;
+}
+.dhn-elevate .dhn-card-foot {
+    margin-top: auto !important;
+    padding: 8px 0 0 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+}
+.dhn-elevate .elementor-widget-post-info .elementor-inline-items {
+    gap: 12px;
+}
+
+/* Crisp Uniform Aspect Ratios on Loop Featured Images (No Seam Between Image & Text) */
+.dhn-card-img,
+.dhn-project-img {
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+    line-height: 0;
+    border: 0 !important;
+}
+.dhn-card-img .elementor-widget-container,
+.dhn-project-img .elementor-widget-container {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+}
+.dhn-card-img a,
+.dhn-project-img a {
+    display: block;
+    width: 100%;
+}
+.dhn-card-img img,
+.dhn-project-img img {
+    width: 100% !important;
+    height: 225px !important;
+    object-fit: cover !important;
+    border-radius: 0 !important;
+    display: block;
+    transition: transform 0.45s ease;
+}
+.dhn-elevate:hover .dhn-card-img img,
+.dhn-elevate:hover .dhn-project-img img {
+    transform: scale(1.04);
+}
+
+/* Sleek Full-Bleed Dynamic Video Cards (Steady Centered Play Icon — Zero RTL Hover Jump or Yellow Fill) */
+.dhn-video-tile {
+    position: relative;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    background: #142934 !important;
+    border: 0 !important;
+    outline: none !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    box-shadow: 0 14px 32px -14px rgba(15, 32, 42, 0.35);
+    transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+.dhn-video-tile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 44px -14px rgba(15, 32, 42, 0.48);
+    border: 0 !important;
+}
+.dhn-video-card {
+    width: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+}
+.dhn-video-card .elementor-wrapper {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    --video-aspect-ratio: 1.6 !important;
+    aspect-ratio: 16 / 10 !important;
+    background: #142934;
+    border: 0 !important;
+}
+.dhn-video-card .elementor-custom-embed-image-overlay {
+    position: relative !important;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+.dhn-video-card .elementor-custom-embed-image-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 32, 42, 0.24);
+    z-index: 1;
+    pointer-events: none;
+    transition: background 0.25s ease;
+}
+.dhn-video-tile:hover .dhn-video-card .elementor-custom-embed-image-overlay::after {
+    background: rgba(15, 32, 42, 0.14);
+}
+.dhn-video-card .elementor-custom-embed-image-overlay img {
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: 16 / 10 !important;
+    object-fit: cover !important;
+    display: block;
+    transition: transform 0.48s ease;
+}
+.dhn-video-tile:hover .dhn-video-card .elementor-custom-embed-image-overlay img {
+    transform: scale(1.05);
+}
+/* Steady Dead-Center Play Button (Immune to RTL translate(±50%) Jump Bug & Site Kit Button Padding) */
+.dhn-video-card .elementor-custom-embed-play {
+    position: absolute !important;
+    inset: 0 !important;
+    margin: auto !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    transform: none !important;
+    padding: 0 !important;
+    width: 56px !important;
+    height: 56px !important;
+    border-radius: 999px !important;
+    background: rgba(201, 138, 44, 0.94) !important;
+    border: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 2 !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    transition: box-shadow 0.25s ease;
+}
+.dhn-video-tile:hover .dhn-video-card .elementor-custom-embed-play {
+    transform: none !important;
+    background: rgba(201, 138, 44, 0.94) !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+.dhn-video-card .elementor-custom-embed-play i,
+.dhn-video-card .elementor-custom-embed-play svg {
+    display: none !important;
+}
+/* Crisp Solid White Play Triangle Inside Golden Circle — 1:1 Identical to Web Reference */
+.dhn-video-card .elementor-custom-embed-play::after {
+    content: "";
+    display: block;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 10px 0 10px 18px;
+    border-color: transparent transparent transparent #FFFFFF;
+    margin-left: 4px;
+}
+.dhn-video-caption {
+    position: absolute !important;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(20, 41, 52, 0) 0%, rgba(20, 41, 52, 0.88) 72%, rgba(14, 29, 38, 0.96) 100%) !important;
+    border: 0 !important;
+    padding: 24px 14px 10px 14px !important;
+    margin: 0 !important;
+}
+.dhn-video-caption .elementor-heading-title {
+    color: #FFFFFF !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* Polished Nested Tabs & Nested Accordion (1:1 Parity With Web Version) */
+.e-n-tabs-heading {
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    margin-bottom: 22px !important;
+}
+.e-n-tab-title {
+    font-family: 'Cairo', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 14.5px !important;
+    background-color: #EDE6D8 !important;
+    color: #1F3B4D !important;
+    border: 1px solid var(--dhn-line) !important;
+    border-radius: 12px !important;
+    padding: 10px 20px !important;
+    transition: all 0.22s ease !important;
+}
+.e-n-tab-title:hover,
+.e-n-tab-title[aria-selected="true"] {
+    background-color: #1F3B4D !important;
+    color: #FFFFFF !important;
+    border-color: #1F3B4D !important;
+    box-shadow: 0 10px 24px -10px rgba(31, 59, 77, 0.35);
+}
+.e-n-tabs-content {
+    border: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+.e-n-tabs-content > .e-con {
+    padding: 0 !important;
+}
+.dhn-tab-panel {
+    background-color: #FFFFFF !important;
+    border: 1px solid var(--dhn-line) !important;
+    border-radius: 20px !important;
+}
+.e-n-accordion-item {
+    background: #FFFFFF;
+    border: 1px solid rgba(31, 59, 77, 0.12);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+.e-n-accordion-item-title {
+    padding: 16px 20px !important;
+}
+.e-n-accordion-item-title-text {
+    font-family: 'Cairo', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 16px !important;
+}
+
+/* Counter & Hero Stat Cards Polish */
+.elementor-counter .elementor-counter-number-wrapper {
+    justify-content: center;
+    line-height: 1.2;
+}
+.elementor-counter .elementor-counter-title {
+    margin-top: 6px;
+    line-height: 1.45;
+}
+
+/* Native Elementor Forms Polish */
+.elementor-form .elementor-field-group {
+    margin-bottom: 0;
+    min-width: 0;
+}
+.elementor-form .elementor-field-textual {
+    width: 100%;
+    max-width: 100%;
+    padding: 11px 14px !important;
+    font-family: 'IBM Plex Sans Arabic', sans-serif !important;
+    font-size: 14.5px !important;
+}
+.elementor-form .elementor-button {
+    padding: 13px 22px !important;
+}
+
+/* Sleek Edge-Docked WhatsApp & Call Pull-Out Tabs (Pinned Flush to Physical Left Edge in RTL) */
+.dhn-float-dock {
+    position: fixed !important;
+    left: 0 !important;
+    right: auto !important;
+    bottom: 22px !important;
+    width: auto !important;
+    max-width: max-content !important;
+    z-index: 9990 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    direction: ltr !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    --container-widget-width: initial !important;
+    --container-widget-height: auto !important;
+    --container-widget-flex-grow: 0 !important;
+}
+.dhn-float-dock .elementor-widget-button {
+    width: auto !important;
+    max-width: max-content !important;
+    align-self: flex-start !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.dhn-float-dock .elementor-button-wrapper {
+    text-align: left !important;
+    display: flex !important;
+    justify-content: flex-start !important;
+}
+.dhn-float-dock .elementor-button {
+    direction: rtl !important;
+    border-radius: 0 999px 999px 0 !important;
+    padding: 10px 18px 10px 14px !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28) !important;
+    transition: padding-right 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease !important;
+}
+.dhn-float-dock .elementor-widget-button:first-child .elementor-button {
+    padding: 9px 15px 9px 12px !important;
+    font-size: 12.5px !important;
+}
+.dhn-float-dock .elementor-button:hover {
+    padding-right: 26px !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36) !important;
+}
+
+/* ==========================================================================
+   RESPONSIVE — TABLET & MOBILE PRECISION (1:1 PARITY WITH WEB VERSION)
+   ========================================================================== */
+
+/* Tablet Landscape & Compact Laptop (<= 1024px — Elementor Native Tablet Breakpoint) */
+@media (max-width: 1024px) {
+    .dhn-header-brand {
+        min-width: 0;
+        overflow: hidden;
+    }
+    .dhn-header-nav .elementor-menu-toggle {
+        min-width: 42px;
+        min-height: 42px;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+    .dhn-header-nav .elementor-nav-menu--dropdown {
+        max-height: calc(100vh - 76px);
+        max-height: calc(100dvh - 76px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        box-shadow: 0 22px 42px -12px rgba(10, 22, 30, 0.55) !important;
+    }
+    .dhn-header-nav .elementor-nav-menu--dropdown a {
+        min-height: 44px;
+        display: flex !important;
+        align-items: center;
+    }
+    .dhn-hero-section {
+        min-height: 0;
+    }
+    .dhn-about-img img {
+        height: 280px !important;
+    }
+    .dhn-about-story-img .elementor-widget-container,
+    .dhn-about-story-img img {
+        min-height: 320px !important;
+        height: 320px !important;
+    }
+    .dhn-service-hero-img img {
+        max-height: 360px !important;
+    }
+    .dhn-tab-img img {
+        height: 260px !important;
+    }
+}
+
+/* Eliminate 3rd-Card Orphan Gap in 3-Item Loop Grids on Tablet (768px–1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .elementor-loop-container.elementor-grid > .e-loop-item:nth-child(3):last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Tablet Portrait (<= 900px) */
+@media (max-width: 900px) {
+    .elementor-location-header .elementor-icon-list-items .elementor-icon-list-item:nth-child(2) {
+        display: none !important;
+    }
+    .dhn-service-meta-box {
+        padding: 14px 14px !important;
+    }
+    .dhn-service-meta-box .elementor-heading-title {
+        font-size: 16px !important;
+    }
+    .e-n-tab-title {
+        padding: 8px 15px !important;
+        font-size: 13.5px !important;
+    }
+}
+
+/* Mobile (<= 767px — Elementor Native Mobile Breakpoint) */
+@media (max-width: 767px) {
+    .dhn-header-brand {
+        padding-right: 44px !important;
+        min-height: 38px;
+    }
+    .dhn-header-brand::before {
+        width: 36px;
+        height: 36px;
+    }
+    .dhn-header-brand .elementor-heading-title {
+        font-size: clamp(15.5px, 4.4vw, 18px) !important;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .dhn-header-brand .elementor-widget-heading:nth-child(2) .elementor-heading-title {
+        font-size: 11px !important;
+    }
+    .elementor-location-footer h3.elementor-heading-title,
+    .dhn-footer-brand-logo .elementor-heading-title {
+        width: 96px !important;
+        height: 74px !important;
+    }
+
+    .dhn-pill,
+    .dhn-pill-center {
+        max-width: 100% !important;
+        white-space: normal !important;
+        border-radius: 14px !important;
+        line-height: 1.5 !important;
+    }
+
+    .elementor-button {
+        white-space: normal !important;
+        text-align: center !important;
+        min-height: 44px;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+    .dhn-btn-row {
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+    }
+
+    /* Horizontal Scroll-Snap Tabs & Taxonomy Filters on Mobile */
+    .e-n-tabs-heading,
+    .dhn-tax-filter .e-filter {
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        justify-content: flex-start !important;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 6px;
+    }
+    .e-n-tabs-heading::-webkit-scrollbar,
+    .dhn-tax-filter .e-filter::-webkit-scrollbar {
+        display: none;
+    }
+    .e-n-tab-title,
+    .dhn-tax-filter .e-filter-item {
+        flex-shrink: 0 !important;
+        scroll-snap-align: start;
+        white-space: nowrap !important;
+        min-height: 42px;
+        padding: 9px 16px !important;
+        font-size: 13.5px !important;
+    }
+
+    /* Cards, Featured Images & Side Boxes */
+    .dhn-card-img img,
+    .dhn-project-img img {
+        height: 200px !important;
+    }
+    .dhn-elevate > .dhn-card-body,
+    .dhn-elevate > .e-con {
+        padding: 18px !important;
+        gap: 8px !important;
+    }
+    .dhn-about-img img {
+        height: 240px !important;
+    }
+    .dhn-about-story-img .elementor-widget-container,
+    .dhn-about-story-img img {
+        min-height: 240px !important;
+        height: 240px !important;
+    }
+    .dhn-service-hero-img img {
+        max-height: 240px !important;
+    }
+    .dhn-service-meta,
+    .elementor-element-cn0019 {
+        margin-top: 18px !important;
+    }
+    .dhn-tab-img img {
+        height: 215px !important;
+    }
+    .dhn-side-box {
+        padding: 20px 18px !important;
+    }
+
+    /* Accordion Touch Targets */
+    .e-n-accordion-item-title {
+        padding: 14px 16px !important;
+        min-height: 48px;
+    }
+    .e-n-accordion-item-title-text {
+        font-size: 15px !important;
+        line-height: 1.5 !important;
+    }
+
+    /* Prevent iOS Safari Auto-Zoom on Inputs */
+    .elementor-form .elementor-field-textual,
+    .elementor-search-form__input,
+    .e-search-input {
+        font-size: 16px !important;
+        min-height: 44px;
+    }
+
+    /* Elementor Popups (Inspection & Search) Mobile Fit & Close-Button Clearance */
+    .elementor-popup-modal .dialog-widget-content {
+        max-width: calc(100vw - 20px) !important;
+        max-height: 92vh !important;
+        max-height: 92dvh !important;
+        overflow-y: auto !important;
+        overscroll-behavior: contain;
+        border-radius: 16px !important;
+    }
+    .elementor-popup-modal .dialog-close-button {
+        top: 12px !important;
+        left: 12px !important;
+        min-width: 38px;
+        min-height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .elementor-popup-modal .elementor-heading-title {
+        padding-left: 42px;
+    }
+
+    /* Footer & Edge-Docked Float Bar with Safe-Area Support */
+    .elementor-location-footer {
+        padding-bottom: 92px;
+        padding-bottom: calc(92px + env(safe-area-inset-bottom));
+    }
+    .dhn-float-dock {
+        bottom: 14px !important;
+        bottom: calc(14px + env(safe-area-inset-bottom)) !important;
+        gap: 5px !important;
+    }
+    .dhn-float-dock .elementor-button {
+        padding: 9px 14px 9px 11px !important;
+        font-size: 12.5px !important;
+        min-height: 40px;
+    }
+    .dhn-float-dock .elementor-widget-button:first-child .elementor-button {
+        padding: 8px 12px 8px 10px !important;
+        font-size: 12px !important;
+    }
+}
+
+/* Standard Mobile Stacked CTAs (<= 540px) */
+@media (max-width: 540px) {
+    .dhn-btn-row:not(.dhn-header-actions) .elementor-widget-button {
+        width: 100% !important;
+        flex: 1 1 100% !important;
+    }
+    .dhn-btn-row:not(.dhn-header-actions) .elementor-button,
+    .dhn-contact-card .elementor-widget-button,
+    .dhn-contact-card .elementor-button {
+        width: 100% !important;
+    }
+}
+
+/* Compact Mobile (<= 440px) */
+@media (max-width: 440px) {
+    .dhn-header-brand {
+        padding-right: 40px !important;
+        min-height: 34px;
+    }
+    .dhn-header-brand::before {
+        width: 32px;
+        height: 32px;
+    }
+    .dhn-card-img img,
+    .dhn-project-img img {
+        height: 185px !important;
+    }
+    .dhn-card-foot .elementor-button {
+        width: 100% !important;
+    }
+    .dhn-video-card .elementor-custom-embed-play {
+        width: 46px !important;
+        height: 46px !important;
+    }
+    .dhn-video-card .elementor-custom-embed-play::after {
+        border-width: 8px 0 8px 14px;
+        margin-left: 3px;
+    }
+    .dhn-video-caption {
+        padding: 20px 12px 9px 12px !important;
+    }
+    .dhn-video-caption .elementor-heading-title {
+        font-size: 12.5px !important;
+    }
+    .dhn-float-dock .elementor-button {
+        padding: 8px 12px 8px 10px !important;
+        font-size: 12px !important;
+        min-height: 38px;
+    }
+}
+
+/* Extra-Compact Mobile (<= 360px) */
+@media (max-width: 360px) {
+    .dhn-header-brand .elementor-widget-heading:nth-child(2) {
+        display: none !important;
+    }
+}
