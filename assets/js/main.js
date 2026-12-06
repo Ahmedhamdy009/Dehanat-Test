@@ -8,17 +8,58 @@ document.addEventListener('DOMContentLoaded', () => {
     header.classList.toggle('scrolled', window.scrollY > 90);
   });
 
-  // Mobile Menu
+  // Mobile & Tablet Menu
   const toggleBtn = document.querySelector('.menu-toggle');
   const navList = document.querySelector('.nav-links');
+  const closeMobileMenu = () => {
+    if (!navList || !toggleBtn) return;
+    navList.classList.remove('mobile-open');
+    toggleBtn.classList.remove('is-open');
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    const icon = toggleBtn.querySelector('i');
+    if (icon) { icon.classList.remove('fa-times'); icon.classList.add('fa-bars'); }
+    navList.querySelectorAll('.has-dropdown.open').forEach(d => d.classList.remove('open'));
+  };
+
   if (toggleBtn && navList) {
-    toggleBtn.addEventListener('click', () => navList.classList.toggle('mobile-open'));
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    toggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = navList.classList.toggle('mobile-open');
+      toggleBtn.classList.toggle('is-open', isOpen);
+      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+      const icon = toggleBtn.querySelector('i');
+      if (icon) {
+        icon.classList.toggle('fa-bars', !isOpen);
+        icon.classList.toggle('fa-times', isOpen);
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (navList.classList.contains('mobile-open') && header && !header.contains(e.target)) {
+        closeMobileMenu();
+      }
+    });
+
+    navList.querySelectorAll('a').forEach(link => {
+      if (!link.parentElement.classList.contains('has-dropdown')) {
+        link.addEventListener('click', () => closeMobileMenu());
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1080 && navList.classList.contains('mobile-open')) {
+        closeMobileMenu();
+      }
+    });
   }
+
   document.querySelectorAll('.has-dropdown > a').forEach(a => {
     a.addEventListener('click', (e) => {
       if (window.innerWidth <= 1080) {
         e.preventDefault();
-        a.parentElement.classList.toggle('open');
+        const isOpen = a.parentElement.classList.toggle('open');
+        a.setAttribute('aria-expanded', String(isOpen));
       }
     });
   });
@@ -32,6 +73,9 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.classList.add('active');
       const panel = document.getElementById(target);
       if (panel) panel.classList.add('active');
+      if (window.innerWidth <= 767) {
+        btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
     });
   });
 
@@ -45,6 +89,9 @@ document.addEventListener('DOMContentLoaded', () => {
       wrap.querySelectorAll('[data-cat]').forEach(item => {
         item.style.display = (cat === 'all' || item.dataset.cat === cat) ? '' : 'none';
       });
+      if (window.innerWidth <= 767) {
+        pill.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
     });
   });
 
@@ -61,7 +108,14 @@ document.addEventListener('DOMContentLoaded', () => {
   // Modals (Inspection, Search, Video Lightbox, Article Reader)
   const openModal = (id) => {
     const m = document.getElementById(id);
-    if (m) m.classList.add('open');
+    if (!m) return;
+    closeMobileMenu();
+    m.classList.add('open');
+    document.body.classList.add('modal-open');
+    if (id === 'modal-search') {
+      const input = document.getElementById('site-search-input');
+      if (input) setTimeout(() => input.focus(), 60);
+    }
   };
   const closeModals = () => {
     document.querySelectorAll('.modal.open').forEach(m => {
@@ -69,6 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const v = m.querySelector('video');
       if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
     });
+    document.body.classList.remove('modal-open');
   };
   document.querySelectorAll('[data-open-modal]').forEach(el => {
     el.addEventListener('click', (e) => { e.preventDefault(); openModal(el.dataset.openModal); });
@@ -76,7 +131,12 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.modal').forEach(m => {
     m.addEventListener('click', (e) => { if (e.target === m || e.target.closest('.modal-close')) closeModals(); });
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModals(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeModals();
+      closeMobileMenu();
+    }
+  });
 
   // Video Lightbox
   document.querySelectorAll('.video-tile').forEach(tile => {
@@ -128,6 +188,9 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     renderSearch('');
     searchInput.addEventListener('input', () => renderSearch(searchInput.value));
+    searchOut.addEventListener('click', (e) => {
+      if (e.target.closest('a')) closeModals();
+    });
   }
 
   // Inspection / Contact Form -> WhatsApp Handover + Instant Confirmation
