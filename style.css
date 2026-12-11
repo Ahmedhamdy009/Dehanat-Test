@@ -4,7 +4,7 @@ Theme URI: https://dehanat-riyadh.63.177.93.45.sslip.io/
 Description: Ultra-lean RTL child theme for Hello Elementor — 1:1 visual parity with reference design, clean reset, Elementor 4.x safeguards.
 Author: Kayan Media
 Template: hello-elementor
-Version: 1.8.2
+Version: 1.8.3
 Text Domain: dehanat-riyadh-child
 */
 
@@ -753,40 +753,99 @@ img {
 
 /* Tablet Landscape & Compact Laptop (<= 1024px — Elementor Native Tablet Breakpoint) */
 @media (max-width: 1024px) {
+    .dhn-sticky-header {
+        position: relative;
+    }
+    .dhn-header-container,
+    .dhn-header-container > .e-con-inner,
+    .dhn-header-nav {
+        position: static !important;
+    }
     .dhn-header-container > .e-con-inner {
+        align-items: center !important;
         column-gap: 12px !important;
     }
     .dhn-header-brand {
-        width: 100% !important;
+        width: fit-content !important;
         max-width: 100% !important;
         min-width: 0 !important;
+        justify-self: start !important;
+        align-self: center !important;
+        align-items: center !important;
+        text-align: center !important;
         overflow: hidden;
+    }
+    .dhn-header-brand .elementor-widget-heading {
+        width: 100% !important;
+        text-align: center !important;
+    }
+    .dhn-header-brand .elementor-heading-title {
+        text-align: center !important;
     }
     .dhn-header-nav {
         width: auto !important;
-        justify-self: end;
-    }
-    .dhn-header-nav .elementor-nav-menu--dropdown {
-        min-width: 0 !important;
+        justify-self: end !important;
+        align-self: center !important;
     }
     .dhn-header-nav .elementor-menu-toggle {
-        min-width: 42px;
-        min-height: 42px;
+        width: 42px;
+        height: 42px;
         display: inline-flex !important;
         align-items: center;
         justify-content: center;
     }
-    .dhn-header-nav .elementor-nav-menu--dropdown {
-        max-height: calc(100vh - 76px);
-        max-height: calc(100dvh - 76px);
-        overflow-y: auto;
-        overscroll-behavior: contain;
+    .dhn-header-nav .elementor-nav-menu--dropdown.elementor-nav-menu__container {
+        position: absolute !important;
+        top: 100% !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        margin-top: 0 !important;
+        background: #142934 !important;
+        border: 0 !important;
+        border-radius: 0 0 16px 16px !important;
         box-shadow: 0 22px 42px -12px rgba(10, 22, 30, 0.55) !important;
+        z-index: 9999 !important;
     }
-    .dhn-header-nav .elementor-nav-menu--dropdown a {
+    .dhn-header-nav .elementor-menu-toggle:not(.elementor-active) + .elementor-nav-menu__container {
+        padding: 0 !important;
+        border-bottom: 0 !important;
+    }
+    .dhn-header-nav .elementor-menu-toggle.elementor-active + .elementor-nav-menu__container {
+        padding: 12px 18px 18px !important;
+        border-bottom: 2px solid #C98A2C !important;
+        max-height: calc(100vh - 70px) !important;
+        max-height: calc(100dvh - 70px) !important;
+        overflow-y: auto !important;
+        overscroll-behavior: contain;
+    }
+    .dhn-header-nav .elementor-nav-menu--dropdown a.elementor-item,
+    .dhn-header-nav .elementor-nav-menu--dropdown a.elementor-sub-item {
+        color: #FBF8F2 !important;
+        border-radius: 10px !important;
+        padding: 11px 14px !important;
         min-height: 44px;
         display: flex !important;
         align-items: center;
+        border-inline-start: 0 !important;
+    }
+    .dhn-header-nav .elementor-nav-menu--dropdown a.elementor-item:hover,
+    .dhn-header-nav .elementor-nav-menu--dropdown a.elementor-item-active,
+    .dhn-header-nav .elementor-nav-menu--dropdown a.elementor-sub-item:hover {
+        background: rgba(255, 255, 255, 0.08) !important;
+        color: #E2A94C !important;
+    }
+    .dhn-header-nav .elementor-nav-menu--dropdown ul.sub-menu {
+        background: rgba(255, 255, 255, 0.05) !important;
+        border: 1px solid rgba(226, 169, 76, 0.2) !important;
+        border-radius: 12px !important;
+        margin: 4px 0 8px !important;
+        padding: 4px !important;
+    }
+    .dhn-header-nav .elementor-nav-menu--dropdown a.elementor-sub-item {
+        color: #EDE6D8 !important;
+        font-size: 13.5px !important;
     }
     .dhn-hero-section {
         min-height: 0;
