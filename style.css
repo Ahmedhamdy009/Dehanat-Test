@@ -4,7 +4,7 @@ Theme URI: https://dehanat-riyadh.63.177.93.45.sslip.io/
 Description: Ultra-lean RTL child theme for Hello Elementor — 1:1 visual parity with reference design, clean reset, Elementor 4.x safeguards.
 Author: Kayan Media
 Template: hello-elementor
-Version: 1.8.1
+Version: 1.8.2
 Text Domain: dehanat-riyadh-child
 */
 
@@ -340,12 +340,16 @@ img {
     padding: 9px 13px !important;
     line-height: 1.45 !important;
 }
+@media (min-width: 1025px) {
+    .dhn-header-nav .elementor-nav-menu--dropdown {
+        min-width: 240px;
+    }
+}
 .dhn-header-nav .elementor-nav-menu--dropdown {
     border-radius: 14px !important;
     box-shadow: 0 18px 40px -12px rgba(15, 32, 42, 0.32) !important;
     border: 1px solid rgba(31, 59, 77, 0.12);
     overflow: hidden;
-    min-width: 240px;
     z-index: 9999 !important;
 }
 .dhn-header-nav .elementor-nav-menu--dropdown a {
@@ -749,9 +753,21 @@ img {
 
 /* Tablet Landscape & Compact Laptop (<= 1024px — Elementor Native Tablet Breakpoint) */
 @media (max-width: 1024px) {
+    .dhn-header-container > .e-con-inner {
+        column-gap: 12px !important;
+    }
     .dhn-header-brand {
-        min-width: 0;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
         overflow: hidden;
+    }
+    .dhn-header-nav {
+        width: auto !important;
+        justify-self: end;
+    }
+    .dhn-header-nav .elementor-nav-menu--dropdown {
+        min-width: 0 !important;
     }
     .dhn-header-nav .elementor-menu-toggle {
         min-width: 42px;
@@ -825,21 +841,28 @@ img {
 
 /* Mobile (<= 767px — Elementor Native Mobile Breakpoint) */
 @media (max-width: 767px) {
+    .dhn-sticky-header {
+        padding: 10px 14px !important;
+    }
     .dhn-header-brand {
-        padding-right: 44px !important;
-        min-height: 38px;
+        padding-right: 42px !important;
+        min-height: 36px !important;
     }
     .dhn-header-brand::before {
-        width: 36px;
-        height: 36px;
+        width: 34px !important;
+        height: 34px !important;
     }
     .dhn-header-brand .elementor-heading-title {
-        font-size: clamp(15.5px, 4.4vw, 18px) !important;
+        white-space: nowrap !important;
         overflow: hidden;
         text-overflow: ellipsis;
     }
+    .dhn-header-brand .elementor-widget-heading:first-child .elementor-heading-title {
+        font-size: clamp(14.5px, 4.3vw, 17.5px) !important;
+    }
     .dhn-header-brand .elementor-widget-heading:nth-child(2) .elementor-heading-title {
-        font-size: 11px !important;
+        font-size: clamp(10.5px, 2.9vw, 12px) !important;
+        display: block !important;
     }
     .elementor-location-footer h3.elementor-heading-title,
     .dhn-footer-brand-logo .elementor-heading-title {
@@ -1089,8 +1112,8 @@ img {
     }
 }
 
-/* Extra-Compact Mobile (<= 360px) */
-@media (max-width: 360px) {
+/* Extra-Compact Mobile (<= 340px) */
+@media (max-width: 340px) {
     .dhn-header-brand .elementor-widget-heading:nth-child(2) {
         display: none !important;
     }
