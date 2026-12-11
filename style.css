@@ -4,7 +4,7 @@ Theme URI: https://dehanat-riyadh.63.177.93.45.sslip.io/
 Description: Ultra-lean RTL child theme for Hello Elementor — 1:1 visual parity with reference design, clean reset, Elementor 4.x safeguards.
 Author: Kayan Media
 Template: hello-elementor
-Version: 1.8.3
+Version: 1.8.4
 Text Domain: dehanat-riyadh-child
 */
 
@@ -1092,8 +1092,12 @@ img {
 
     /* Footer & Edge-Docked Float Bar with Safe-Area Support */
     .elementor-location-footer {
-        padding-bottom: 92px;
-        padding-bottom: calc(92px + env(safe-area-inset-bottom));
+        background-color: #142934 !important;
+        padding-bottom: 0 !important;
+    }
+    .elementor-location-footer > .e-con {
+        padding-bottom: 96px !important;
+        padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important;
     }
     .dhn-float-dock {
         bottom: 14px !important;
