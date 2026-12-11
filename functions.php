@@ -22,7 +22,7 @@ add_action( 'wp_enqueue_scripts', function () {
 		null
 	);
 	$css_path = get_stylesheet_directory() . '/style.css';
-	$css_ver  = file_exists( $css_path ) ? (string) filemtime( $css_path ) : '1.7.0';
+	$css_ver  = file_exists( $css_path ) ? (string) filemtime( $css_path ) : '1.8.0';
 	wp_enqueue_style(
 		'dhn-child-style',
 		get_stylesheet_uri(),

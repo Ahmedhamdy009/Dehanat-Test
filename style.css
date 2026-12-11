@@ -4,7 +4,7 @@ Theme URI: https://dehanat-riyadh.63.177.93.45.sslip.io/
 Description: Ultra-lean RTL child theme for Hello Elementor — 1:1 visual parity with reference design, clean reset, Elementor 4.x safeguards.
 Author: Kayan Media
 Template: hello-elementor
-Version: 1.7.0
+Version: 1.8.0
 Text Domain: dehanat-riyadh-child
 */
 
@@ -789,6 +789,14 @@ img {
     .dhn-tab-img img {
         height: 260px !important;
     }
+    [data-elementor-type="wp-page"] > .e-con:not(.dhn-hero-section):not(.dhn-dark-banner),
+    [data-elementor-type="single-post"] > .e-con:not(.dhn-dark-banner):not(.dhn-clean-con),
+    [data-elementor-type="archive"] > .e-con:not(.dhn-dark-banner),
+    [data-elementor-type="search-results"] > .e-con:not(.dhn-dark-banner) {
+        padding-top: 58px !important;
+        padding-bottom: 58px !important;
+        padding-inline: 20px !important;
+    }
 }
 
 /* Eliminate 3rd-Card Orphan Gap in 3-Item Loop Grids on Tablet (768px–1024px) */
@@ -957,6 +965,49 @@ img {
         padding-left: 42px;
     }
 
+    /* Compact Outer Section & Popup Padding on Mobile (<= 767px) */
+    [data-elementor-type="wp-page"] > .e-con:not(.dhn-hero-section),
+    [data-elementor-type="single-post"] > .e-con:not(.dhn-dark-banner),
+    [data-elementor-type="archive"] > .e-con:not(.dhn-dark-banner),
+    [data-elementor-type="search-results"] > .e-con:not(.dhn-dark-banner),
+    [data-elementor-type="error-404"] > .e-con {
+        padding-top: 44px !important;
+        padding-bottom: 44px !important;
+        padding-inline: 16px !important;
+    }
+    [data-elementor-type="single-post"] > .dhn-clean-con {
+        padding-top: 0 !important;
+        padding-inline: 16px !important;
+    }
+    .dhn-dark-banner {
+        padding-top: 38px !important;
+        padding-bottom: 36px !important;
+        padding-inline: 16px !important;
+    }
+    .elementor-location-footer > .e-con {
+        padding-top: 44px !important;
+        padding-inline: 16px !important;
+    }
+    .elementor-popup-modal .dialog-widget-content > [data-elementor-type="popup"] > .e-con {
+        padding: 24px 18px !important;
+    }
+
+    /* Compact 3-Column KPI Bar on Mobile (1:1 Parity With Web Version) */
+    .elementor-element-cn0033 {
+        --e-con-grid-template-columns: repeat(3, 1fr) !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 8px !important;
+        padding: 16px 10px !important;
+        border-radius: 14px !important;
+    }
+    .elementor-element-cn0033 .elementor-heading-title {
+        font-size: 20px !important;
+    }
+    .elementor-element-cn0033 .elementor-widget-text-editor {
+        font-size: 11.5px !important;
+        line-height: 1.4 !important;
+    }
+
     /* Footer & Edge-Docked Float Bar with Safe-Area Support */
     .elementor-location-footer {
         padding-bottom: 92px;
@@ -993,6 +1044,15 @@ img {
 
 /* Compact Mobile (<= 440px) */
 @media (max-width: 440px) {
+    [data-elementor-type="wp-page"] > .e-con:not(.dhn-hero-section),
+    [data-elementor-type="single-post"] > .e-con:not(.dhn-dark-banner),
+    [data-elementor-type="archive"] > .e-con:not(.dhn-dark-banner),
+    [data-elementor-type="search-results"] > .e-con:not(.dhn-dark-banner),
+    [data-elementor-type="error-404"] > .e-con,
+    .dhn-dark-banner,
+    .elementor-location-footer > .e-con {
+        padding-inline: 14px !important;
+    }
     .dhn-header-brand {
         padding-right: 40px !important;
         min-height: 34px;
@@ -1033,5 +1093,11 @@ img {
 @media (max-width: 360px) {
     .dhn-header-brand .elementor-widget-heading:nth-child(2) {
         display: none !important;
+    }
+    .elementor-element-cn0033 {
+        --e-con-grid-template-columns: 1fr !important;
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+        padding: 16px 14px !important;
     }
 }
